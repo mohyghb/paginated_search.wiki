@@ -13,13 +13,19 @@ enum Type {
    onGoingError,
 }
 
-class PaginationState {
+class PaginationState<T> {
    // which page of search we are on, the first page is denoted as 0
    final int page;
    // which type of state are we on: data, loading, error, onGoingLoading, onGoingError
    final Type type;
    // When the search provider doesn't have anymore items to provide based on the query
    final boolean hasNoMoreItems;
+   // Search items
+   final List<T> items;
+   
+   // only applicable if the type is [error] or [onGoingError]
+   final Object? error;
+   final StackTrace? stackTrace;
 }
 
 
