@@ -41,8 +41,18 @@ class PaginatedSearchController<T, Q> extends Notifier<T> {
    // The function that is called to generate a search
    final SearchProvider searchProvider;
    
-   void search(Q query);
-
+   // The amount of time between debouncing a search. Useful for when having a search as you type feature
+   // so that you don't send multiple queries to your backend for each individual keystrokes 
+   final Duration debounceDuration;
+   
+   // True if the initial batch should be loaded when the view is opened
+   // False if no search items should be available on initial load
+   final boolean loadInitialBatch;
+   
+   
+   // The function to be called for the initial search, whether it automatically gets called as user types
+   // or when they hit the search button
+   void search();
    
 }
 
