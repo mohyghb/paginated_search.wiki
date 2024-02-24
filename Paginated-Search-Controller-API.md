@@ -53,7 +53,12 @@ class PaginatedSearchController<T, Q> extends Notifier<T> {
    // The function to be called for the initial search, whether it automatically gets called as user types
    // or when they hit the search button
    void search();
+
+   // Resets the state of the pagination search and searches the initial page again
+   void refresh();
+
+   // Resets the state of the pagination search without searching the initial page again
+   void clear();
    
 }
-
 ```
